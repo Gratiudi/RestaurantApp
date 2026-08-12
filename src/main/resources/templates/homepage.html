@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tobiyaw Restaurant | Fine Dining Experience</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8B0000;
+            --secondary-color: #F5DEB3;
+            --accent-color: #556B2F;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: #f9f5f0;
+            color: #333;
+            background-image: url([[@{imageRestaurant.jpg}]]);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            margin: 0;
+            padding: 0;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: -1;
+        }
+
+        .nav-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: flex-end;
+            z-index: 1000;
+        }
+
+        .login-btn {
+            padding: 0.5rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            background-color: var(--accent-color);
+            color: white;
+            border: 2px solid transparent;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .login-btn:hover {
+            background-color: transparent;
+            border-color: var(--accent-color);
+            color: white;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero-content {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 3rem;
+            border-radius: 15px;
+            border: 1px solid var(--secondary-color);
+            max-width: 800px;
+            margin-top: 3rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            font-style: italic;
+        }
+
+        .btn-restaurant {
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            margin: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .btn-menu {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-menu:hover {
+            background-color: transparent;
+            border-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-reservation {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-reservation:hover {
+            background-color: transparent;
+            border-color: var(--secondary-color);
+            color: var(--secondary-color);
+        }
+
+
+        .hours {
+            margin-top: 2rem;
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .tagline {
+                font-size: 1.2rem;
+            }
+
+            .hero-content {
+                padding: 2rem;
+                margin-top: 5rem;
+            }
+
+            .nav-bar {
+                padding: 1rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="nav-bar">
+    <a class="login-btn" th:href="@{/api/v1/Staff/login}">
+        <i class="fas fa-user-shield me-2"></i>Staff Login
+    </a>
+</div>
+
+<div class="hero">
+    <div class="hero-content">
+        <h1>Tobiyaw Restaurant</h1>
+        <p class="tagline">Fine Dining Experience</p>
+
+        <div class="action-buttons">
+            <a class="btn btn-menu btn-restaurant" th:href="@{/orders/order}">
+                <i class="fas fa-utensils me-2"></i>Today's Menu
+            </a>
+            <a class="btn btn-reservation btn-restaurant" th:href="@{/reservation}">
+                <i class="fas fa-calendar-check me-2"></i>Make a Reservation
+            </a>
+        </div>
+
+        <div class="hours">
+            <p><i class="fas fa-clock me-2"></i>Open Tuesday - Sunday: 5:00 PM - 11:00 PM</p>
+        </div>
+
+
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+<!--<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tobiyaw Restaurant | Fine Dining Experience</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8B0000;
+            --secondary-color: #F5DEB3;
+            --accent-color: #556B2F;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background-color: #f9f5f0;
+            color: #333;
+            background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: -1;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero-content {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 3rem;
+            border-radius: 15px;
+            border: 1px solid var(--secondary-color);
+            max-width: 800px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            font-style: italic;
+        }
+
+        .btn-restaurant {
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            margin: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .btn-menu {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-menu:hover {
+            background-color: transparent;
+            border-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-reservation {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-reservation:hover {
+            background-color: transparent;
+            border-color: var(--secondary-color);
+            color: var(--secondary-color);
+        }
+
+        .btn-login {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-login:hover {
+            background-color: transparent;
+            border-color: var(--accent-color);
+            color: white;
+        }
+
+        .social-icons {
+            margin-top: 2rem;
+        }
+
+        .social-icons a {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin: 0 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .hours {
+            margin-top: 2rem;
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .tagline {
+                font-size: 1.2rem;
+            }
+
+            .hero-content {
+                padding: 2rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="hero">
+    <div class="hero-content">
+        <h1>Tobiyaw Restaurant</h1>
+        <p class="tagline">Fine Dining Experience</p>
+
+        <div class="action-buttons">
+            <a class="btn btn-menu btn-restaurant" th:href="@{/orders/order}">
+                <i class="fas fa-utensils me-2"></i>Today's Menu
+            </a>
+            <a class="btn btn-reservation btn-restaurant" th:href="@{/reservation}">
+                <i class="fas fa-calendar-check me-2"></i>Make a Reservation
+            </a>
+            <a class="btn btn-login btn-restaurant" th:href="@{/api/v1/Staff/login}">
+                <i class="fas fa-user-shield me-2"></i>Staff Login
+            </a>
+        </div>
+
+        <div class="hours">
+            <p><i class="fas fa-clock me-2"></i>Open Tuesday - Sunday: 5:00 PM - 11:00 PM</p>
+        </div>
+
+
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>-->
+
+<!--<!DOCTYPE html>
+<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurant Homepage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+
+</head>
+<body>
+<div class="container mt-5 text-center">
+    <h1>Welcome to Our Restaurant</h1>
+    <div class="mt-4">
+        <a class="btn btn-primary btn-lg m-2" th:href="@{/orders/order}">Today's Menu</a>
+        <a class="btn btn-secondary btn-lg m-2" th:href="@{/reservation}">Make a Reservation</a>
+        <a class="btn btn-success btn-lg m-2" th:href="@{/api/v1/Staff/login}">Login</a>
+    </div>
+</div>
+</body>
+</html>
+
+</html>-->

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Order Option</title>
+</head>
+<body>
+<h1>Order Options for: <span th:text="${ItemName}"></span></h1>
+<form th:action="@{/orders/place-dining}" method="post">
+  <input type="hidden" name="ItemID" th:value="${ItemID}" />
+  <input type="hidden" name="ItemName" th:value="${ItemName}" />
+  <label for="tableNo">Enter Table Number:</label>
+  <input type="number" id="tableNo" name="tableNo" required />
+  <button type="submit">Dining In</button>
+</form>
+
+<form th:action="@{/orders/place-delivery}" method="post">
+  <input type="hidden" name="ItemID" th:value="${ItemID}" />
+  <input type="hidden" name="ItemName" th:value="${ItemName}" />
+  <label for="customerName">Name:</label>
+  <input type="text" id="customerName" name="customerName" required />
+  <label for="deliveryAddress">Address:</label>
+  <input type="text" id="deliveryAddress" name="deliveryAddress" required />
+  <button type="submit">Delivery</button>
+</form>
+</body>
+</html>
