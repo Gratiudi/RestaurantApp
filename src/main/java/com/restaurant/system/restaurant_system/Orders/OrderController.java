@@ -29,10 +29,10 @@ public class OrderController {
     @GetMapping("/order")
     public String showOrderForm(Model model) {
         model.addAttribute("preference", new Preference());
-        return "orderForm";
+        return "OrderForm";
     }
     @PostMapping("/select-option")
-    public String selectOrderOption(@RequestParam("itemID") int itemId,
+    public String selectOrderOption(@RequestParam("itemId") int itemId,
                                     @RequestParam("itemName") String itemName,
                                     Model model) {
         model.addAttribute("ItemID", itemId);

@@ -78,11 +78,11 @@ The app starts on `http://localhost:8080`
 
 The application seeds default staff accounts on startup:
 
-| Staff ID | Password | Role |
-|----------|----------|------|
-| MGR001 | MGR1234 | Manager |
-| SRV001 | SVR1234 | Server |
-| KST001 | KST1234 | KitchenStaff |
+| Staff ID | Password | Role         |
+| -------- | -------- | ------------ |
+| MGR001   | MGR1234  | Manager      |
+| SRV001   | SVR1234  | Server       |
+| KST001   | KST1234  | KitchenStaff |
 
 ## How to Access and Manage the Database
 
@@ -99,21 +99,25 @@ SHOW TABLES;
 ### View Tables
 
 **Staff Table:**
+
 ```sql
 SELECT * FROM staff;
 ```
 
 **Menu Table:**
+
 ```sql
 SELECT * FROM menu;
 ```
 
 **Orders Table:**
+
 ```sql
 SELECT * FROM orders;
 ```
 
 **Restaurant Tables:**
+
 ```sql
 SELECT * FROM restaurant_tables;
 ```
@@ -121,24 +125,28 @@ SELECT * FROM restaurant_tables;
 ### Add Data via SQL
 
 **Add a new menu item:**
+
 ```sql
 INSERT INTO menu (item_name, category, meal_type, price)
 VALUES ('Grilled Salmon', 'Non-Fasting', 'Dinner', 24.99);
 ```
 
 **Add a new staff member:**
+
 ```sql
 INSERT INTO staff (staff_id, role_password, staff_role)
 VALUES ('MGR002', 'PASSWORD123', 'Manager');
 ```
 
 **Create a new restaurant table:**
+
 ```sql
 INSERT INTO restaurant_tables (table_no, is_available)
 VALUES (26, 1);
 ```
 
 **Place an order:**
+
 ```sql
 INSERT INTO orders (ordered_items, delivery_address, o_status, table_no)
 VALUES ('Grilled Salmon, Caesar Salad', NULL, 'Pending', 5);
@@ -220,11 +228,13 @@ spring.jpa.hibernate.ddl-auto=update
 ## API Endpoints
 
 ### Staff
+
 - `GET /api/v1/Staff` — Server dashboard page
 - `POST /api/v1/Staff/login` — Authenticate staff
 - `GET /api/v1/Staff/login` — Login page
 
 ### Menu
+
 - `GET /menu` — List all menu items (manager)
 - `GET /menu/add` — Add menu item form
 - `GET /menu/edit/{ItemID}` — Edit menu item form
@@ -232,6 +242,7 @@ spring.jpa.hibernate.ddl-auto=update
 - `POST /menu/delete/{ItemID}` — Delete menu item
 
 ### Orders
+
 - `GET /orders/order` — Order preferences form
 - `POST /orders/order` — Filter menu by preferences
 - `POST /orders/select-option` — Choose dining-in or delivery
@@ -241,6 +252,7 @@ spring.jpa.hibernate.ddl-auto=update
 - `GET /orders/{orderID}` — Get order details (API)
 
 ### Tables
+
 - `GET /api/v1/tables` — List all tables (API)
 - `GET /api/v1/tables/{tableNO}` — Get table details (API)
 - `POST /api/v1/tables` — Create table (API)
@@ -250,27 +262,34 @@ spring.jpa.hibernate.ddl-auto=update
 ## Troubleshooting
 
 ### MySQL Connection Error
+
 **Error**: `Communications link failure`  
 **Solution**: Ensure MySQL service is running:
+
 ```powershell
 Start-Service MySQL80
 ```
 
 ### Port 8080 Already in Use
+
 **Error**: `Address already in use`  
 **Solution**: Change port in `application.properties`:
+
 ```properties
 server.port=8081
 ```
 
 ### Database Does Not Exist
+
 **Error**: `Unknown database 'restaurantsystem'`  
 **Solution**: Create the database:
+
 ```sql
 CREATE DATABASE restaurantsystem;
 ```
 
 ### Thymeleaf Template Not Found
+
 **Error**: `Could not resolve template`  
 **Solution**: Ensure templates are in `src/main/resources/templates/` and file names match exactly (case-sensitive on Linux).
 
@@ -295,22 +314,27 @@ CREATE DATABASE restaurantsystem;
 ## Development
 
 ### Run Tests
+
 ```bash
 ./mvnw test
 ```
 
 ### Build JAR
+
 ```bash
 ./mvnw clean package
 ```
 
 ### Run Built JAR
+
 ```bash
 java -jar target/restaurant-system-0.0.1-SNAPSHOT.jar
 ```
 
 ### View SQL Queries (for debugging)
+
 SQL queries are logged to console. Set in `application.properties`:
+
 ```properties
 spring.jpa.show-sql=true
 ```
