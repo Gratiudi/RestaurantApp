@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Make a Reservation</title>
+</head>
+<body>
+<h1>Make a Reservation</h1>
+<p th:if="${message}" th:text="${message}" style="color: green;"></p>
+<p th:if="${error}" th:text="${error}" style="color: red;"></p>
+
+<form th:action="@{/reservation}" th:object="${reservation}" method="post">
+    <label for="customerName">Name:</label>
+    <input id="customerName" type="text" th:field="*{customerName}" required>
+
+    <label for="phoneNumber">Phone Number:</label>
+    <input id="phoneNumber" type="text" th:field="*{phoneNumber}" required>
+
+    <label for="reservationDate">Date:</label>
+    <input id="reservationDate" type="date" th:field="*{reservationDate}" required>
+
+    <label for="reservationTime">Time:</label>
+    <input id="reservationTime" type="time" th:field="*{reservationTime}" required>
+
+    <label for="guests">Number of Guests:</label>
+    <input id="guests" type="number" min="1" max="20" th:field="*{guests}" required>
+
+    <button type="submit">Save Reservation</button>
+</form>
+<p><a th:href="@{/}">Back to Home</a></p>
+</body>
+</html>

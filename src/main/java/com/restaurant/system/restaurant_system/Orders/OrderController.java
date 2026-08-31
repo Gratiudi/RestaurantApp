@@ -2,13 +2,13 @@ package com.restaurant.system.restaurant_system.Orders;
 
 import com.restaurant.system.restaurant_system.Menu.Menu;
 import com.restaurant.system.restaurant_system.Menu.MenuService;
-import com.restaurant.system.restaurant_system.RestaurantTables.RestaurantTable;
 import com.restaurant.system.restaurant_system.RestaurantTables.RestaurantTableRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 
@@ -40,43 +40,33 @@ public class OrderController {
         model.addAttribute("availableTables", restaurantTableRepository.findByIsAvailableTrue());
         return "OrderOption";
     }
-    @PostMapping("/placeOrder")
-    public String placeOrder(@ModelAttribute("order") Order order,
-                             @RequestParam("orderType") String orderType,
-                             @RequestParam(required = false) String address,
-                             @RequestParam(required = false) Integer tableNo) {
-        if ("Delivery".equals(orderType)) {
-            order.setDeliveryAddress(address);
-            order.setRestaurantTable(null); // No table associated with delivery
-        } else if ("Dining In".equals(orderType)) {
-            if (tableNo != null) {
-
-                RestaurantTable table = restaurantTableRepository.findById(tableNo)
-                        .orElseThrow(() -> new IllegalArgumentException("Invalid table number: " + tableNo));
-                order.setRestaurantTable(table);
-            }
-            order.setDeliveryAddress(null); // No address for dining in
-        }
-        order.setOStatus("Pending");
-        orderService.addOrder(order);
-        return "redirect:/orders/order"; // Redirect to a success page
-    }
-
     @PostMapping("/place-dining")
     public String placeDiningOrder(@RequestParam("ItemID") int itemId,
                                    @RequestParam("tableNo") int tableNo,
-                                   @RequestParam("ItemName") String itemName) {
-        orderService.placeDiningOrder(itemId, itemName, tableNo);
-        return "redirect:/orders/order"; // Redirect back to menu
+                                   @RequestParam("ItemName") String itemName,
+                                   RedirectAttributes redirectAttributes) {
+        try {
+            orderService.placeDiningOrder(itemId, itemName, tableNo);
+            redirectAttributes.addFlashAttribute("message", "Dining order placed successfully.");
+        } catch (IllegalArgumentException exception) {
+            redirectAttributes.addFlashAttribute("error", exception.getMessage());
+        }
+        return "redirect:/orders/order";
     }
 
     @PostMapping("/place-delivery")
     public String placeDeliveryOrder(@RequestParam("ItemID") int itemId,
                                      @RequestParam("customerName") String customerName,
                                      @RequestParam("deliveryAddress") String deliveryAddress,
-                                     @RequestParam("ItemName") String itemName) {
-        orderService.placeDeliveryOrder(itemId, itemName, customerName, deliveryAddress);
-        return "redirect:/orders/order"; // Redirect back to menu
+                                     @RequestParam("ItemName") String itemName,
+                                     RedirectAttributes redirectAttributes) {
+        try {
+            orderService.placeDeliveryOrder(itemId, itemName, customerName, deliveryAddress);
+            redirectAttributes.addFlashAttribute("message", "Delivery order placed successfully.");
+        } catch (IllegalArgumentException exception) {
+            redirectAttributes.addFlashAttribute("error", exception.getMessage());
+        }
+        return "redirect:/orders/order";
     }
 
     @PostMapping("/{orderID}/start")
@@ -115,22 +105,6 @@ public class OrderController {
             return "error";
         }
     }
-    @PostMapping("/orders/place")
-    public String placeOrders(@RequestParam("ItemId") int itemId) {
-        orderService.placeOrder(itemId);
-        return "redirect:/orders/order"; // Redirect back to the filtered menu page
-    }
-   /* public String submitOrderForm(Preference preference, Model model) {
-        List<Menu> filteredMenuItems = menuService.findMenuItemsByPreferences(
-                preference.getCategory(),
-                preference.getMealType(),
-                preference.getMaxPrice());
-
-        model.addAttribute("menuItems", filteredMenuItems);
-        return "FilteredMenu"; // Thymeleaf template to display filtered menu items
-    }*/
-
-
     @GetMapping
     public List<Order> getAllOrders() {
         return orderService.getAllOrders();
@@ -159,9 +133,8 @@ public class OrderController {
 
     @PutMapping("/{orderID}")
     public ResponseEntity<Order> updateOrder(@PathVariable int orderID, @RequestBody Order order) {
-        order.setOrderID(orderID);
-        orderService.updateOrder(order);
-        return ResponseEntity.ok(order);
+        Order updatedOrder = orderService.updateOrder(orderID, order);
+        return ResponseEntity.ok(updatedOrder);
     }
 
     @DeleteMapping("/{orderID}")

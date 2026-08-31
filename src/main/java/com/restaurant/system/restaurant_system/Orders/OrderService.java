@@ -6,11 +6,7 @@ import com.restaurant.system.restaurant_system.RestaurantTables.RestaurantTable;
 import com.restaurant.system.restaurant_system.RestaurantTables.RestaurantTableRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
-import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -22,40 +18,6 @@ public class OrderService {
     @Autowired
     private RestaurantTableRepository restaurantTableRepository;
 
-    public String placeOrder(@ModelAttribute("order") Order order,
-                             @RequestParam("orderType") String orderType,
-                             @RequestParam(required = false) String address,
-                             @RequestParam(required = false) Integer tableNo) {
-        if ("Delivery".equals(orderType)) {
-            order.setDeliveryAddress(address);
-            order.setRestaurantTable(null); // No table associated with delivery
-        } else if ("Dining In".equals(orderType)) {
-            if (tableNo != null) {
-                RestaurantTable table = restaurantTableRepository.findById(tableNo)
-                        .orElseThrow(() -> new IllegalArgumentException("Invalid table number: " + tableNo));
-                order.setRestaurantTable(table);
-            }
-            order.setDeliveryAddress(null); // No address for dining in
-        }
-        order.setOStatus("Pending");
-        orderRepository.save(order);
-        return "redirect:/success"; // Redirect to a success page
-    }
-
-   public void placeOrder(int itemId) {
-        // Find the menu item by ID
-        Menu menuItem = menuRepository.findById(itemId)
-                .orElseThrow(() -> new IllegalArgumentException("Invalid menu item ID: " + itemId));
-
-        // Create a new order
-        Order order = new Order();
-        order.setOrderedItems(menuItem.getItemName());
-        order.setDeliveryAddress("On-site"); // Placeholder: replace with dynamic address if available
-        order.setOStatus("Pending");
-
-        // Save the order
-        orderRepository.save(order);
-    }
     public void placeDiningOrder(int itemId, String itemName, int tableNo) {
         Menu menuItem = menuRepository.findById(itemId)
                 .orElseThrow(() -> new IllegalArgumentException("Menu item not found with ID: " + itemId));
@@ -66,7 +28,7 @@ public class OrderService {
             throw new IllegalArgumentException("Table " + tableNo + " is already occupied.");
         }
         Order order = new Order();
-        order.setOrderedItems(itemName);
+        order.setOrderedItems(menuItem.getItemName());
         order.setRestaurantTable(table);
         order.setDeliveryAddress(null); // No delivery for dining in
         order.setOStatus("Pending");
@@ -78,8 +40,11 @@ public class OrderService {
     public void placeDeliveryOrder(int itemId, String itemName, String customerName, String deliveryAddress) {
         Menu menuItem = menuRepository.findById(itemId)
                 .orElseThrow(() -> new IllegalArgumentException("Menu item not found with ID: " + itemId));
+        if (customerName == null || customerName.isBlank() || deliveryAddress == null || deliveryAddress.isBlank()) {
+            throw new IllegalArgumentException("Customer name and delivery address are required.");
+        }
         Order order = new Order();
-        order.setOrderedItems(itemName);
+        order.setOrderedItems(menuItem.getItemName());
         order.setRestaurantTable(null); // No table number for delivery
         order.setDeliveryAddress(deliveryAddress + " (Name: " + customerName + ")");
         order.setOStatus("Pending");
@@ -121,15 +86,40 @@ public class OrderService {
     }
 
     public Order addOrder(Order order) {
+        if (order.getOrderedItems() == null || order.getOrderedItems().isBlank()) {
+            throw new IllegalArgumentException("Order must contain items.");
+        }
         return orderRepository.save(order);
     }
 
-    public void updateOrder(Order order) {
-        orderRepository.save(order);
+    public Order updateOrder(int orderID, Order order) {
+        Order existingOrder = orderRepository.findById(orderID)
+                .orElseThrow(() -> new IllegalArgumentException("Order not found with ID: " + orderID));
+        if (order.getOrderedItems() == null || order.getOrderedItems().isBlank()
+                || order.getOStatus() == null || order.getOStatus().isBlank()) {
+            throw new IllegalArgumentException("Order items and status are required.");
+        }
+        existingOrder.setOrderedItems(order.getOrderedItems());
+        existingOrder.setDeliveryAddress(order.getDeliveryAddress());
+        existingOrder.setOStatus(order.getOStatus());
+        if (("Served".equals(order.getOStatus()) || "Delivered".equals(order.getOStatus()))
+                && existingOrder.getRestaurantTable() != null) {
+            RestaurantTable table = existingOrder.getRestaurantTable();
+            table.setAvailable(true);
+            restaurantTableRepository.save(table);
+        }
+        return orderRepository.save(existingOrder);
     }
 
     public void deleteOrder(int orderID) {
-        orderRepository.deleteById(orderID);
+        Order order = orderRepository.findById(orderID)
+                .orElseThrow(() -> new IllegalArgumentException("Order not found with ID: " + orderID));
+        if (order.getRestaurantTable() != null) {
+            RestaurantTable table = order.getRestaurantTable();
+            table.setAvailable(true);
+            restaurantTableRepository.save(table);
+        }
+        orderRepository.delete(order);
     }
 
     }

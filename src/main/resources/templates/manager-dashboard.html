@@ -17,6 +17,18 @@
         <td th:text="${order.restaurantTable != null ? 'Dining In' : 'Delivery'}"></td>
     </tr>
 </table>
+<h2>Reservations</h2>
+<p th:if="${#lists.isEmpty(reservations)}">No reservations have been made.</p>
+<table border="1" th:if="${!#lists.isEmpty(reservations)}">
+    <tr><th>Name</th><th>Phone</th><th>Date</th><th>Time</th><th>Guests</th></tr>
+    <tr th:each="reservation : ${reservations}">
+        <td th:text="${reservation.customerName}"></td>
+        <td th:text="${reservation.phoneNumber}"></td>
+        <td th:text="${reservation.reservationDate}"></td>
+        <td th:text="${reservation.reservationTime}"></td>
+        <td th:text="${reservation.guests}"></td>
+    </tr>
+</table>
 <p><a th:href="@{/logout}">Logout</a></p>
 </body>
 </html>
