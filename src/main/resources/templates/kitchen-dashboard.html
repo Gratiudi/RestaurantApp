@@ -1,12 +1,41 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Kitchen Dashboard</title>
 </head>
 <body>
 <h1>Welcome, Kitchen Staff!</h1>
-<p>This is your dashboard.</p>
+<h2>Pending Orders</h2>
+<p th:if="${#lists.isEmpty(pendingOrders)}">No pending orders.</p>
+<table border="1" th:if="${!#lists.isEmpty(pendingOrders)}">
+    <tr><th>Order</th><th>Items</th><th>Type</th><th>Action</th></tr>
+    <tr th:each="order : ${pendingOrders}">
+        <td th:text="${order.orderID}"></td>
+        <td th:text="${order.orderedItems}"></td>
+        <td th:text="${order.restaurantTable != null ? 'Dining In' : 'Delivery'}"></td>
+        <td>
+            <form th:action="@{/orders/{id}/start(id=${order.orderID})}" method="post">
+                <button type="submit">Start Preparing</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<h2>Preparing Orders</h2>
+<p th:if="${#lists.isEmpty(preparingOrders)}">No orders are being prepared.</p>
+<table border="1" th:if="${!#lists.isEmpty(preparingOrders)}">
+    <tr><th>Order</th><th>Items</th><th>Action</th></tr>
+    <tr th:each="order : ${preparingOrders}">
+        <td th:text="${order.orderID}"></td>
+        <td th:text="${order.orderedItems}"></td>
+        <td>
+            <form th:action="@{/orders/{id}/ready(id=${order.orderID})}" method="post">
+                <button type="submit">Mark Ready</button>
+            </form>
+        </td>
+    </tr>
+</table>
+<p><a th:href="@{/logout}">Logout</a></p>
 </body>
 </html>

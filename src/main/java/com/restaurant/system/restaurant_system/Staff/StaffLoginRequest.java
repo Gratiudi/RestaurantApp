@@ -4,6 +4,9 @@ public class StaffLoginRequest {
     private String staffId;
     private String rolePassword;
 
+    public StaffLoginRequest() {
+    }
+
     public StaffLoginRequest(String staffId, String rolePassword) {
         this.staffId = staffId;
         this.rolePassword = rolePassword;

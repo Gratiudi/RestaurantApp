@@ -62,12 +62,17 @@ public class OrderService {
 
         RestaurantTable table = restaurantTableRepository.findById(tableNo)
                 .orElseThrow(() -> new IllegalArgumentException("Table not found with number: " + tableNo));
+        if (!table.isAvailable()) {
+            throw new IllegalArgumentException("Table " + tableNo + " is already occupied.");
+        }
         Order order = new Order();
         order.setOrderedItems(itemName);
         order.setRestaurantTable(table);
         order.setDeliveryAddress(null); // No delivery for dining in
         order.setOStatus("Pending");
         orderRepository.save(order);
+        table.setAvailable(false);
+        restaurantTableRepository.save(table);
     }
 
     public void placeDeliveryOrder(int itemId, String itemName, String customerName, String deliveryAddress) {
@@ -83,6 +88,32 @@ public class OrderService {
 
     public List<Order> getAllOrders() {
         return orderRepository.findAll();
+    }
+
+    public List<Order> getOrdersByStatus(String status) {
+        return orderRepository.findByOStatus(status);
+    }
+
+    public void updateOrderStatus(int orderId, String status) {
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new IllegalArgumentException("Order not found with ID: " + orderId));
+        order.setOStatus(status);
+        orderRepository.save(order);
+    }
+
+    public void completeOrder(int orderId) {
+        Order order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new IllegalArgumentException("Order not found with ID: " + orderId));
+
+        if (order.getRestaurantTable() != null) {
+            RestaurantTable table = order.getRestaurantTable();
+            table.setAvailable(true);
+            restaurantTableRepository.save(table);
+            order.setOStatus("Served");
+        } else {
+            order.setOStatus("Delivered");
+        }
+        orderRepository.save(order);
     }
 
     public Order getOrderById(int orderID) {

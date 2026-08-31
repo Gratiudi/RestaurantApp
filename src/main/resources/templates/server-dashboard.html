@@ -1,16 +1,25 @@
 <!DOCTYPE html>
-<html lang="en">
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
   <meta charset="UTF-8">
   <title>Server Dashboard</title>
 </head>
 <body>
 <h1>Welcome, Server!</h1>
-<p>Here are orders:</p>
-<ul>
-  <li><a th:href="@{/server/orders}">View Orders Ready to Serve</a></li>
-  <li><a th:href="@{/logout}">Logout</a></li>
-</ul>
+<p th:if="${#lists.isEmpty(orders)}">No orders are ready yet.</p>
+<table border="1" th:if="${!#lists.isEmpty(orders)}">
+  <tr><th>Order</th><th>Items</th><th>Table / Address</th><th>Action</th></tr>
+  <tr th:each="order : ${orders}">
+    <td th:text="${order.orderID}"></td>
+    <td th:text="${order.orderedItems}"></td>
+    <td th:text="${order.restaurantTable != null ? 'Table ' + order.restaurantTable.tableNO : order.deliveryAddress}"></td>
+    <td>
+      <form th:action="@{/orders/{id}/complete(id=${order.orderID})}" method="post">
+        <button type="submit" th:text="${order.restaurantTable != null ? 'Mark Served' : 'Mark Delivered'}"></button>
+      </form>
+    </td>
+  </tr>
+</table>
+<p><a th:href="@{/logout}">Logout</a></p>
 </body>
 </html>

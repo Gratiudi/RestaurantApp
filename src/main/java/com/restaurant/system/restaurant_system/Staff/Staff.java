@@ -3,7 +3,6 @@ package com.restaurant.system.restaurant_system.Staff;
 import jakarta.persistence.*;
 
 @Entity
-//@Table(name = "Staff")
 public class Staff {
     @Id
     private String staffId;

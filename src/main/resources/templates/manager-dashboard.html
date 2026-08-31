@@ -1,12 +1,22 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Manager Dashboard</title>
 </head>
 <body>
 <h1>Welcome, Manager!</h1>
-<p>This is your dashboard.</p>
+<p><a th:href="@{/menu}">Manage Menu</a></p>
+<p th:if="${#lists.isEmpty(orders)}">No orders have been placed.</p>
+<table border="1" th:if="${!#lists.isEmpty(orders)}">
+    <tr><th>Order</th><th>Items</th><th>Status</th><th>Order Type</th></tr>
+    <tr th:each="order : ${orders}">
+        <td th:text="${order.orderID}"></td>
+        <td th:text="${order.orderedItems}"></td>
+        <td th:text="${order.OStatus}"></td>
+        <td th:text="${order.restaurantTable != null ? 'Dining In' : 'Delivery'}"></td>
+    </tr>
+</table>
+<p><a th:href="@{/logout}">Logout</a></p>
 </body>
 </html>

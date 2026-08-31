@@ -37,6 +37,7 @@ public class OrderController {
                                     Model model) {
         model.addAttribute("ItemID", itemId);
         model.addAttribute("ItemName", itemName);
+        model.addAttribute("availableTables", restaurantTableRepository.findByIsAvailableTrue());
         return "OrderOption";
     }
     @PostMapping("/placeOrder")
@@ -76,6 +77,24 @@ public class OrderController {
                                      @RequestParam("ItemName") String itemName) {
         orderService.placeDeliveryOrder(itemId, itemName, customerName, deliveryAddress);
         return "redirect:/orders/order"; // Redirect back to menu
+    }
+
+    @PostMapping("/{orderID}/start")
+    public String startOrder(@PathVariable int orderID) {
+        orderService.updateOrderStatus(orderID, "Preparing");
+        return "redirect:/kitchen-dashboard";
+    }
+
+    @PostMapping("/{orderID}/ready")
+    public String markOrderReady(@PathVariable int orderID) {
+        orderService.updateOrderStatus(orderID, "Ready");
+        return "redirect:/kitchen-dashboard";
+    }
+
+    @PostMapping("/{orderID}/complete")
+    public String completeOrder(@PathVariable int orderID) {
+        orderService.completeOrder(orderID);
+        return "redirect:/server-dashboard";
     }
 
     @PostMapping("/order")

@@ -11,10 +11,16 @@
 <form th:action="@{/orders/place-dining}" method="post">
   <input type="hidden" name="ItemID" th:value="${ItemID}" />
   <input type="hidden" name="ItemName" th:value="${ItemName}" />
-  <label for="tableNo">Enter Table Number:</label>
-  <input type="number" id="tableNo" name="tableNo" required />
+  <label for="tableNo">Choose an available table:</label>
+  <select id="tableNo" name="tableNo" required>
+    <option value="">Select a table</option>
+    <option th:each="table : ${availableTables}"
+            th:value="${table.tableNO}"
+            th:text="${'Table ' + table.tableNO}"></option>
+  </select>
   <button type="submit">Dining In</button>
 </form>
+<p th:if="${#lists.isEmpty(availableTables)}">No dining tables are currently available.</p>
 
 <form th:action="@{/orders/place-delivery}" method="post">
   <input type="hidden" name="ItemID" th:value="${ItemID}" />
